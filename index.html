@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="application-name" content="Konu Kalesi" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Konu Kalesi" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Konu Kalesi</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+  <link rel="apple-touch-icon" href="icons/icon-512.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="night" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+      <div class="moon"></div>
+      <div class="hills"></div>
+    </div>
+
+    <section id="screen-home" class="screen is-on">
+      <div class="home-hero">
+        <div class="logo-castle" aria-hidden="true">
+          <svg viewBox="0 0 200 140" class="logo-svg">
+            <rect x="58" y="58" width="84" height="70" fill="#6d7a8c" />
+            <rect x="22" y="40" width="36" height="88" fill="#5c6778" />
+            <rect x="142" y="40" width="36" height="88" fill="#5c6778" />
+            <rect x="78" y="18" width="44" height="110" fill="#7b8799" />
+            <polygon points="78,18 100,0 122,18" fill="#c9922a" />
+            <rect x="94" y="4" width="4" height="18" fill="#f4c95d" />
+            <rect x="98" y="4" width="12" height="8" fill="#e85d4c" />
+            <rect x="88" y="48" width="10" height="16" fill="#f4c95d" />
+            <rect x="102" y="48" width="10" height="16" fill="#f4c95d" />
+            <rect x="30" y="56" width="10" height="14" fill="#f4c95d" />
+            <rect x="160" y="56" width="10" height="14" fill="#f4c95d" />
+            <rect x="90" y="92" width="20" height="36" fill="#2a3344" />
+            <path d="M70 58 h12 v-8 h12 v8 h12 v-8 h12 v8 h12 v-8 h12" fill="#8b97a8" />
+          </svg>
+        </div>
+        <h1>Konu Kalesi</h1>
+        <p class="tagline">Soruları doğru cevapla, kaleyi savun.</p>
+      </div>
+      <form class="home-form" id="home-form">
+        <label class="field">
+          <span>Adın</span>
+          <input id="player-name" type="text" maxlength="20" autocomplete="nickname" enterkeyhint="done" placeholder="Öğrenci adı" />
+        </label>
+        <button type="submit" class="btn btn-gold btn-lg">Kaleyi savun</button>
+      </form>
+      <button type="button" class="btn btn-gold btn-lg" id="btn-install" hidden>Telefona yükle</button>
+      <div class="home-actions">
+        <button type="button" class="btn btn-ghost" data-go="teacher">Öğretmen</button>
+        <button type="button" class="btn btn-ghost" data-go="scores">Skorlar</button>
+        <button type="button" class="btn btn-ghost" data-go="help">Nasıl oynanır</button>
+      </div>
+      <div class="android-box" id="android-box" hidden>
+        <p class="android-title" id="android-title">Android telefonda oyna</p>
+        <p class="android-url" id="lan-url"></p>
+        <img id="qr-img" alt="Telefon QR kodu" hidden />
+        <p class="install-hint" id="install-hint"></p>
+      </div>
+    </section>
+
+    <section id="screen-subject" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
+        <h2>Konu seç</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <div class="subject-grid">
+        <button type="button" class="subject-card" data-subject="math">
+          <span class="subject-icon">∑</span>
+          <strong>Matematik</strong>
+          <small>İşlem, sayı, problem</small>
+        </button>
+        <button type="button" class="subject-card" data-subject="tr">
+          <span class="subject-icon">Aa</span>
+          <strong>Türkçe</strong>
+          <small>Kelime, anlam, dil bilgisi</small>
+        </button>
+        <button type="button" class="subject-card" data-subject="mix">
+          <span class="subject-icon">★</span>
+          <strong>Karışık</strong>
+          <small>Her iki konudan sorular</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <header class="game-hud">
+        <div class="hud-left">
+          <span class="hud-name" id="hud-name">Oyuncu</span>
+          <span class="hud-wave" id="hud-wave">1 / 10</span>
+        </div>
+        <div class="hud-score">
+          <span id="hud-score">0</span>
+          <small id="hud-combo"></small>
+        </div>
+        <div class="hud-hearts" id="hud-hearts" aria-label="Kale canı"></div>
+      </header>
+
+      <div class="game-stage">
+        <div class="castle-wrap" id="castle">
+          <svg viewBox="0 0 320 220" class="castle-svg" aria-hidden="true">
+            <ellipse cx="160" cy="208" rx="130" ry="12" fill="#0a0f18" opacity=".45" />
+            <rect class="wall" x="70" y="95" width="180" height="108" rx="2" fill="#6d7a8c" />
+            <rect class="tower" x="18" y="58" width="62" height="145" fill="#5a6576" />
+            <rect class="tower" x="240" y="58" width="62" height="145" fill="#5a6576" />
+            <rect class="keep" x="118" y="28" width="84" height="175" fill="#7b8799" />
+            <polygon points="118,28 160,4 202,28" fill="#c9922a" />
+            <rect x="157" y="8" width="5" height="22" fill="#f4c95d" />
+            <rect x="162" y="8" width="16" height="10" fill="#e85d4c" />
+            <g fill="#8b97a8">
+              <rect x="18" y="50" width="10" height="12" />
+              <rect x="36" y="50" width="10" height="12" />
+              <rect x="54" y="50" width="10" height="12" />
+              <rect x="240" y="50" width="10" height="12" />
+              <rect x="258" y="50" width="10" height="12" />
+              <rect x="276" y="50" width="10" height="12" />
+              <rect x="70" y="86" width="12" height="12" />
+              <rect x="94" y="86" width="12" height="12" />
+              <rect x="214" y="86" width="12" height="12" />
+              <rect x="238" y="86" width="12" height="12" />
+            </g>
+            <g class="windows" fill="#f4c95d">
+              <rect x="36" y="78" width="12" height="18" rx="1" />
+              <rect x="272" y="78" width="12" height="18" rx="1" />
+              <rect x="136" y="58" width="14" height="22" rx="1" />
+              <rect x="170" y="58" width="14" height="22" rx="1" />
+              <rect x="96" y="118" width="14" height="20" rx="1" />
+              <rect x="210" y="118" width="14" height="20" rx="1" />
+            </g>
+            <rect x="144" y="148" width="32" height="55" fill="#2a3344" />
+            <path d="M144 148 Q160 128 176 148" fill="#2a3344" />
+            <g class="cracks" fill="none" stroke="#2a3344" stroke-width="2" opacity="0">
+              <path d="M90 130 l18 22 l-8 18" />
+              <path d="M230 120 l-14 28 l10 16" />
+              <path d="M155 80 l8 24" />
+            </g>
+          </svg>
+          <div class="hit-flash" id="hit-flash"></div>
+        </div>
+        <div class="timer-ring" id="timer-ring">
+          <svg viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15.5" class="timer-bg" />
+            <circle cx="18" cy="18" r="15.5" class="timer-fg" id="timer-fg" />
+          </svg>
+          <span id="timer-num">20</span>
+        </div>
+      </div>
+
+      <div class="question-panel" id="question-panel">
+        <p class="q-subject" id="q-subject">Matematik</p>
+        <h3 class="q-text" id="q-text">Soru</h3>
+        <div class="answers" id="answers"></div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <p class="result-kicker" id="result-kicker">Kale ayakta</p>
+        <h2 id="result-title">Tebrikler</h2>
+        <p class="result-score" id="result-score">0</p>
+        <ul class="result-stats">
+          <li>Doğru <strong id="stat-ok">0</strong></li>
+          <li>Yanlış <strong id="stat-bad">0</strong></li>
+          <li>Seri <strong id="stat-combo">0</strong></li>
+        </ul>
+        <button type="button" class="btn btn-gold btn-lg" id="btn-again">Tekrar oyna</button>
+        <button type="button" class="btn btn-ghost" data-go="home">Ana menü</button>
+      </div>
+    </section>
+
+    <section id="screen-teacher" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
+        <h2>Öğretmen</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <form class="teacher-form" id="teacher-form">
+        <label class="field">
+          <span>Konu</span>
+          <select id="t-subject">
+            <option value="math">Matematik</option>
+            <option value="tr">Türkçe</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Soru</span>
+          <textarea id="t-q" rows="2" maxlength="180" placeholder="Soruyu yaz"></textarea>
+        </label>
+        <div class="opt-grid">
+          <label class="field"><span>A</span><input id="t-a0" maxlength="80" /></label>
+          <label class="field"><span>B</span><input id="t-a1" maxlength="80" /></label>
+          <label class="field"><span>C</span><input id="t-a2" maxlength="80" /></label>
+          <label class="field"><span>D</span><input id="t-a3" maxlength="80" /></label>
+        </div>
+        <label class="field">
+          <span>Doğru şık</span>
+          <select id="t-ok">
+            <option value="0">A</option>
+            <option value="1">B</option>
+            <option value="2">C</option>
+            <option value="3">D</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-gold">Soruyu ekle</button>
+      </form>
+      <h3 class="list-title">Eklenen sorular</h3>
+      <div class="q-list" id="q-list"></div>
+    </section>
+
+    <section id="screen-scores" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
+        <h2>Skorlar</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <ol class="score-list" id="score-list"></ol>
+      <button type="button" class="btn btn-ghost" id="btn-clear-scores">Skorları sil</button>
+    </section>
+
+    <section id="screen-help" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
+        <h2>Nasıl oynanır</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <div class="help-body">
+        <p>Düşman kaleye soru gönderir. Doğru cevap kuleleri güçlendirir, yanlış cevap kale canından götürür.</p>
+        <ul>
+          <li>Her tur 10 soru</li>
+          <li>4 canın var</li>
+          <li>Üst üste doğru = ekstra puan</li>
+          <li>Süre bitmeden cevapla</li>
+        </ul>
+        <p>Android telefonda <strong>Chrome</strong> ile aç. Sağ üstteki menüden (⋮) <strong>Ana ekrana ekle</strong> veya <strong>Uygulamayı yükle</strong> de.</p>
+        <p>Bilgisayarda <strong>baslat.ps1</strong> çalışırken telefon aynı Wi-Fi’de olmalı. Açılan adresi yaz veya QR kodu okut.</p>
+        <p>Sohbet, reklam ve kişisel bilgi yok. Ad yalnızca bu cihazda skor için tutulur.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

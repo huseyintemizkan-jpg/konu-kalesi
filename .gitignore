@@ -1,0 +1,16 @@
+# Android / APK (do not publish)
+android/
+*.apk
+*.aab
+.gradle/
+local.properties
+**/local.properties
+
+# Secrets and local junk
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.tools/
