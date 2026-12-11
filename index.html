@@ -27,7 +27,132 @@
       <div class="hills"></div>
     </div>
 
-    <section id="screen-home" class="screen is-on">
+    <!-- Karşılama: giriş veya hesap oluştur seçimi -->
+    <section id="screen-auth" class="screen is-on">
+      <div class="home-hero">
+        <div class="logo-castle" aria-hidden="true">
+          <svg viewBox="0 0 200 140" class="logo-svg">
+            <rect x="58" y="58" width="84" height="70" fill="#6d7a8c" />
+            <rect x="22" y="40" width="36" height="88" fill="#5c6778" />
+            <rect x="142" y="40" width="36" height="88" fill="#5c6778" />
+            <rect x="78" y="18" width="44" height="110" fill="#7b8799" />
+            <polygon points="78,18 100,0 122,18" fill="#c9922a" />
+            <rect x="94" y="4" width="4" height="18" fill="#f4c95d" />
+            <rect x="98" y="4" width="12" height="8" fill="#e85d4c" />
+          </svg>
+        </div>
+        <h1>Konu Kalesi</h1>
+        <p class="tagline">Devam etmek için bir seçenek seç</p>
+      </div>
+      <div class="role-grid">
+        <button type="button" class="role-card" id="btn-go-login">
+          <strong>Giriş yap</strong>
+          <small>Kullanıcı adı ve şifren varsa</small>
+        </button>
+        <button type="button" class="role-card" id="btn-go-register">
+          <strong>Hesap oluştur</strong>
+          <small>Yeni öğrenci veya öğretmen hesabı</small>
+        </button>
+      </div>
+      <a class="privacy-link" href="gizlilik.html">Gizlilik politikası</a>
+    </section>
+
+    <!-- Giriş ekranı -->
+    <section id="screen-login" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="auth" aria-label="Geri">‹</button>
+        <h2>Giriş</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <p class="panel-note">Kayıtlı kullanıcı adı ve şifrenle oturum aç.</p>
+      <form class="home-form" id="login-form">
+        <label class="field">
+          <span>Kullanıcı adı</span>
+          <input id="login-user" type="text" maxlength="24" autocomplete="username" required placeholder="orn. yildiz07" />
+        </label>
+        <label class="field">
+          <span>Şifre</span>
+          <input id="login-pass" type="password" maxlength="32" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn btn-gold btn-lg">Giriş yap</button>
+      </form>
+      <button type="button" class="btn btn-ghost" id="btn-login-to-register">Hesabım yok · oluştur</button>
+    </section>
+
+    <!-- Hesap oluştur ekranı -->
+    <section id="screen-register" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="auth" aria-label="Geri">‹</button>
+        <h2>Hesap oluştur</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <form class="home-form" id="register-form">
+        <p class="panel-note">Gerçek ad / telefon / TCKN istenmez. Kullanıcı adı takma ad gibidir.</p>
+        <label class="field">
+          <span>Kullanıcı adı</span>
+          <input id="reg-user" type="text" maxlength="24" autocomplete="username" required placeholder="küçük harf, rakam" />
+        </label>
+        <label class="field">
+          <span>Şifre</span>
+          <input id="reg-pass" type="password" maxlength="32" autocomplete="new-password" required />
+        </label>
+        <label class="field">
+          <span>Görünen takma ad</span>
+          <input id="reg-nick" type="text" maxlength="20" placeholder="Sıralamada görünen ad" />
+        </label>
+        <label class="field">
+          <span>Hesap türü</span>
+          <select id="reg-role">
+            <option value="student">Öğrenci</option>
+            <option value="teacher">Öğretmen</option>
+          </select>
+        </label>
+        <div id="reg-student-fields">
+          <label class="field">
+            <span>Okul</span>
+            <select id="reg-school" required></select>
+          </label>
+          <p class="block-sub" id="reg-school-hint">Okulları öğretmen tanımlar; buradan yalnızca seçilir.</p>
+          <label class="field">
+            <span>Kademe</span>
+            <select id="reg-band">
+              <option value="">Kademe seç</option>
+              <option value="ilkokul">İlkokul (1–4)</option>
+              <option value="ortaokul">Ortaokul (5–8)</option>
+              <option value="lise">Lise (9–12)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Sınıf kodu</span>
+            <select id="reg-classno" required size="6" aria-label="Sınıf kodları">
+              <option value="">Önce okul ve kademe seç</option>
+            </select>
+          </label>
+          <p class="block-sub">Öğretmenin tanımladığı sınıf kodlarından birini seç.</p>
+          <label class="field">
+            <span>Okul numarası</span>
+            <input id="reg-studentno" type="text" maxlength="20" placeholder="Örn. 1234" />
+          </label>
+        </div>
+        <div id="reg-teacher-fields" hidden>
+          <label class="field">
+            <span>Ders</span>
+            <select id="reg-subject">
+              <option value="math">Matematik</option>
+              <option value="tr">Türkçe</option>
+              <option value="fen">Fen</option>
+              <option value="en">İngilizce</option>
+            </select>
+          </label>
+          <p class="block-sub">Ders bilgisi sınıf açarken arka planda kullanılır; panelde gösterilmez.</p>
+        </div>
+        <button type="submit" class="btn btn-gold btn-lg">Hesabı oluştur</button>
+      </form>
+      <button type="button" class="btn btn-ghost" id="btn-register-to-login">Hesabım var · giriş yap</button>
+    </section>
+
+    <!-- ANA: rol seçimi -->
+    <section id="screen-home" class="screen">
       <div class="home-hero">
         <div class="logo-castle" aria-hidden="true">
           <svg viewBox="0 0 200 140" class="logo-svg">
@@ -47,21 +172,37 @@
           </svg>
         </div>
         <h1>Konu Kalesi</h1>
-        <p class="tagline">Soruları doğru cevapla, kaleyi savun.</p>
+        <p class="tagline" id="home-user-line">Haftalık müfredat · yarışma · kale savunması</p>
+        <p class="panel-note" id="home-school-line" style="margin-top:8px"></p>
       </div>
-      <form class="home-form" id="home-form">
-        <label class="field">
-          <span>Adın</span>
-          <input id="player-name" type="text" maxlength="20" autocomplete="nickname" enterkeyhint="done" placeholder="Öğrenci adı" />
-        </label>
-        <button type="submit" class="btn btn-gold btn-lg">Kaleyi savun</button>
-      </form>
+      <div class="role-grid" id="home-teacher-actions">
+        <button type="button" class="role-card" id="btn-role-teacher">
+          <strong>Öğretmen paneli</strong>
+          <small>Sınıf, ödev, yarışma, dashboard</small>
+        </button>
+        <button type="button" class="role-card" id="btn-school-def">
+          <strong>Okul tanımı</strong>
+          <small>Okul adı ve sınıf kodları (11-A, 11-B…)</small>
+        </button>
+      </div>
+      <div class="role-grid" id="home-student-actions" hidden>
+        <button type="button" class="role-card" id="btn-practice">
+          <strong>Deneme soru bankası</strong>
+          <small>Serbest konu seçip kale savun</small>
+        </button>
+        <button type="button" class="role-card" id="btn-my-exams">
+          <strong>Sınavlar</strong>
+          <small>Öğretmenin açtığı ödev ve sınavlar</small>
+        </button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btn-account-settings" hidden>Hesap ayarları</button>
       <button type="button" class="btn btn-gold btn-lg" id="btn-install" hidden>Telefona yükle</button>
-      <div class="home-actions">
-        <button type="button" class="btn btn-ghost" data-go="teacher">Öğretmen</button>
+      <div class="home-actions home-actions-2">
         <button type="button" class="btn btn-ghost" data-go="scores">Skorlar</button>
         <button type="button" class="btn btn-ghost" data-go="help">Nasıl oynanır</button>
       </div>
+      <a class="privacy-link" href="gizlilik.html">Gizlilik politikası</a>
+      <button type="button" class="btn btn-ghost btn-exit-home" id="btn-exit-home">Çıkış</button>
       <div class="android-box" id="android-box" hidden>
         <p class="android-title" id="android-title">Android telefonda oyna</p>
         <p class="android-url" id="lan-url"></p>
@@ -70,9 +211,459 @@
       </div>
     </section>
 
-    <section id="screen-subject" class="screen">
+    <!-- Hesap ayarları (yalnızca öğretmen) -->
+    <section id="screen-account" class="screen">
       <header class="topbar">
         <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
+        <h2>Hesap ayarları</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <p class="panel-note">Kullanıcı adı değiştirilemez. Takma ad, şifre ve ders buradan güncellenir. Okul / şube için <strong>Okul tanımı</strong> menüsünü kullanın.</p>
+      <form class="home-form" id="account-form">
+        <label class="field">
+          <span>Kullanıcı adı</span>
+          <input id="acc-user" type="text" readonly disabled />
+        </label>
+        <label class="field">
+          <span>Hesap türü</span>
+          <input id="acc-role" type="text" readonly disabled />
+        </label>
+        <label class="field">
+          <span>Görünen takma ad</span>
+          <input id="acc-nick" type="text" maxlength="20" required placeholder="Sıralamada görünen ad" />
+        </label>
+        <label class="field">
+          <span>Ders</span>
+          <select id="acc-subject">
+            <option value="math">Matematik</option>
+            <option value="tr">Türkçe</option>
+            <option value="fen">Fen</option>
+            <option value="en">İngilizce</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Yeni şifre (boş bırakırsan değişmez)</span>
+          <input id="acc-pass" type="password" maxlength="32" autocomplete="new-password" placeholder="En az 4 karakter" />
+        </label>
+        <button type="submit" class="btn btn-gold btn-lg">Kaydet</button>
+      </form>
+    </section>
+
+    <!-- Öğrenci: sınıf kodu bağlama (sınavlar için) -->
+    <section id="screen-student-login" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
+        <h2>Sınıfa bağlan</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <p class="panel-note">Öğretmenin verdiği ders sınıf kodunu yaz. Okul / kademe / sınıf bilgilerin kayıt sırasında seçtiğin değerlerdir.</p>
+      <form class="home-form" id="student-login-form">
+        <label class="field">
+          <span>Sınıf kodu</span>
+          <input id="s-code" type="text" maxlength="8" autocomplete="off" placeholder="Öğretmenden aldığın 6 harf" required style="text-transform:uppercase" />
+        </label>
+        <button type="submit" class="btn btn-gold btn-lg">Sınavlara bağlan</button>
+      </form>
+    </section>
+
+    <!-- Öğrenci: sınavlar -->
+    <section id="screen-student" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" id="btn-student-out" aria-label="Geri">‹</button>
+        <h2>Sınavlar</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <div class="dash-hero">
+        <p class="dash-kicker" id="st-hello">Merhaba</p>
+        <p class="dash-meta" id="st-meta">Sınıf</p>
+      </div>
+      <div class="alert-banner" id="st-alert-banner" hidden>
+        <p id="st-alert-text">Yeni bildirim</p>
+        <button type="button" class="btn btn-gold" id="btn-open-notifs">Bildirimlere git</button>
+      </div>
+      <div class="card-block" id="st-link-box" hidden>
+        <h3 class="block-title">Sınıf bağlantısı</h3>
+        <p class="block-sub">Öğretmen sınavlarını görmek için sınıf kodu ile bağlan.</p>
+        <button type="button" class="btn btn-gold" id="btn-link-class">Sınıf kodu gir</button>
+      </div>
+      <div class="card-block" id="st-assigned-box" hidden>
+        <h3 class="block-title">Atanan sınıf kodları</h3>
+        <p class="block-sub">Öğretmen şubene kod oluşturduğunda burada görünür.</p>
+        <div class="q-list" id="st-assigned-codes"></div>
+      </div>
+      <div class="card-block">
+        <h3 class="block-title">Bildirimler / sınavlar</h3>
+        <p class="block-sub">Öğretmenin açtığı ödev ve sınavlar burada görünür.</p>
+        <div class="q-list" id="st-notifs"></div>
+      </div>
+      <div class="card-block" id="st-race-box" hidden>
+        <h3 class="block-title">Aktif yarışma</h3>
+        <p class="block-sub" id="st-race-title"></p>
+        <button type="button" class="btn btn-gold" id="btn-join-race">Yarışmaya katıl</button>
+      </div>
+      <div class="card-block" id="st-duo-box" hidden>
+        <h3 class="block-title">İkili düello</h3>
+        <p class="block-sub" id="st-duo-title"></p>
+        <p class="block-sub" id="st-duo-score"></p>
+        <button type="button" class="btn btn-gold" id="btn-join-duo">Düelloya katıl</button>
+      </div>
+    </section>
+
+    <!-- Öğretmen giriş / sınıf -->
+    <section id="screen-teacher-login" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
+        <h2>Öğretmen</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <p class="panel-note" id="teacher-school-note">Sınıflar seçili okula bağlanır. Ders hesabınızdan alınır.</p>
+      <button type="button" class="btn btn-gold btn-lg" id="btn-open-class-modal">Yeni sınıf kodu oluştur</button>
+      <form class="home-form" id="teacher-open-form">
+        <h3 class="block-title">Mevcut sınıfa gir</h3>
+        <label class="field">
+          <span>Açılan sınıf kodları</span>
+          <select id="t-open-code" required size="6" aria-label="Açılan sınıf kodları">
+            <option value="">Sınıf kodu seç</option>
+          </select>
+        </label>
+        <p class="block-sub">Bu okula ait oluşturulmuş ders sınıf kodları listelenir.</p>
+        <button type="submit" class="btn btn-ghost">Dashboard’a git</button>
+      </form>
+      <div class="card-block">
+        <h3 class="block-title">Sınıf kodunu iptal et</h3>
+        <p class="block-sub">İptal edilen kod öğrencilerden ve listeden kaldırılır.</p>
+        <label class="field">
+          <span>İptal edilecek kod</span>
+          <select id="t-cancel-code" size="6" aria-label="İptal edilecek sınıf kodu">
+            <option value="">Sınıf kodu seç</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-ghost" id="btn-cancel-class">Seçili kodu iptal et</button>
+      </div>
+    </section>
+
+    <!-- Öğretmen dashboard -->
+    <section id="screen-teacher-dash" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" id="btn-teacher-out" aria-label="Çıkış">‹</button>
+        <h2>Dashboard</h2>
+        <span class="topbar-space"></span>
+      </header>
+      <div class="dash-hero">
+        <p class="dash-kicker" id="td-code">Kod</p>
+        <p class="dash-meta" id="td-meta"></p>
+      </div>
+      <div class="stat-row" id="td-stats"></div>
+
+      <nav class="dash-nav" id="td-nav" aria-label="Öğretmen bölümleri">
+        <button type="button" class="dash-nav-btn is-on" data-td-panel="ozet">Özet</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="hafta">Hafta</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="banka">Soru bankası</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="yarisma">Yarışma</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="odev">Ödev</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="siralama">Sıralama</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="ogrenciler">Öğrenciler</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="manuel">Manuel soru</button>
+        <button type="button" class="dash-nav-btn" data-td-panel="ayarlar">Ayarlar</button>
+      </nav>
+
+      <div class="td-panel is-on" id="td-panel-ozet" data-td-panel-body="ozet">
+        <div class="card-block">
+          <h3 class="block-title">Hızlı bakış</h3>
+          <p class="block-sub">Üstteki menüden hafta, banka, yarışma ve ayarlara geçin. Gemini anahtarı <strong>Ayarlar</strong> bölümündedir.</p>
+          <p class="block-sub" id="td-ozet-race">Aktif yarışma yok</p>
+          <p class="block-sub" id="td-ozet-week"></p>
+        </div>
+        <div class="card-block">
+          <h3 class="block-title">Öğrenci listesi</h3>
+          <p class="block-sub">Sınıf numarasına göre filtrele</p>
+          <label class="field">
+            <span>Sınıf numarası</span>
+            <select id="td-ozet-classno" size="5" aria-label="Sınıf numarası"></select>
+          </label>
+          <div class="q-list" id="td-ozet-students"></div>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-hafta" data-td-panel-body="hafta" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Aktif hafta</h3>
+          <label class="field">
+            <span>Müfredat haftası</span>
+            <select id="td-week" size="4" aria-label="Müfredat haftası">
+              <option value="1">Hafta 1</option>
+              <option value="2">Hafta 2</option>
+              <option value="3">Hafta 3</option>
+              <option value="4">Hafta 4</option>
+            </select>
+          </label>
+          <p class="block-sub" id="td-week-info"></p>
+          <button type="button" class="btn btn-gold" id="btn-set-week">Haftayı aktif et</button>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-banka" data-td-panel-body="banka" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Soru bankası · müfredat</h3>
+          <p class="block-sub" id="td-bank-year-info">Eğitim program yılı</p>
+          <label class="field">
+            <span>Ders</span>
+            <select id="td-bank-subject" size="4" aria-label="Ders">
+              <option value="math">Matematik</option>
+              <option value="tr">Türkçe</option>
+              <option value="fen">Fen</option>
+              <option value="en">İngilizce</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Müfredat konusu</span>
+            <select id="td-bank-topic" size="8" aria-label="Müfredat konusu">
+              <option value="">Konu seç</option>
+            </select>
+          </label>
+          <input type="hidden" id="td-bank-topic-id" value="" />
+          <p class="block-sub" id="td-bank-selected">Seçili konu yok</p>
+          <button type="button" class="btn btn-gold" id="btn-gen-bank">Seçili konudan banka üret</button>
+          <p class="teacher-status" id="t-gen-status"></p>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-odev" data-td-panel-body="odev" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Ödev / sınav aç</h3>
+          <label class="field">
+            <span>Sınıf numarası</span>
+            <select id="td-hw-classno" size="5" aria-label="Sınıf numarası"></select>
+          </label>
+          <div class="q-list" id="td-hw-students" style="margin-bottom:12px"></div>
+          <label class="field">
+            <span>Başlık</span>
+            <input id="td-hw-title" maxlength="60" placeholder="Örn. Kesirler ödevi" />
+          </label>
+          <label class="field">
+            <span>Ders</span>
+            <select id="td-hw-subject" size="4" aria-label="Ders">
+              <option value="math">Matematik</option>
+              <option value="tr">Türkçe</option>
+              <option value="fen">Fen</option>
+              <option value="en">İngilizce</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Müfredat konusu</span>
+            <select id="td-hw-topic" size="6" aria-label="Müfredat konusu"></select>
+          </label>
+          <label class="field">
+            <span>Soru sayısı</span>
+            <select id="td-hw-waves" size="3" aria-label="Soru sayısı">
+              <option value="8">8</option>
+              <option value="10" selected>10</option>
+              <option value="12">12</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-gold" id="btn-hw-create">Ödevi / sınavı yayınla</button>
+          <p class="block-sub">Seçilen sınıf numarasına bildirim gider. “Tümü” seçilirse tüm öğrencilere gider.</p>
+          <h3 class="list-title">Aktif ödevler</h3>
+          <div class="q-list" id="td-hw-list"></div>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-yarisma" data-td-panel-body="yarisma" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Haftalık yarışma</h3>
+          <label class="field">
+            <span>Sınıf numarası</span>
+            <select id="td-race-classno" size="5" aria-label="Sınıf numarası"></select>
+          </label>
+          <div class="q-list" id="td-race-students" style="margin-bottom:12px"></div>
+          <label class="field">
+            <span>Başlık</span>
+            <input id="td-race-title" maxlength="60" placeholder="Örn. Kesirler kupası" />
+          </label>
+          <label class="field">
+            <span>Ders</span>
+            <select id="td-race-subject" size="5" aria-label="Ders">
+              <option value="math">Matematik</option>
+              <option value="tr">Türkçe</option>
+              <option value="fen">Fen</option>
+              <option value="en">İngilizce</option>
+              <option value="mix">Karışık</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Soru sayısı</span>
+            <select id="td-race-waves" size="3" aria-label="Soru sayısı">
+              <option value="8">8</option>
+              <option value="10" selected>10</option>
+              <option value="12">12</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" id="btn-race-start">Yarışmayı başlat</button>
+            <button type="button" class="btn btn-ghost" id="btn-race-stop">Bitir</button>
+          </div>
+          <p class="block-sub" id="td-race-status">Aktif yarışma yok</p>
+        </div>
+        <div class="card-block">
+          <h3 class="block-title">İkili grup yarışması</h3>
+          <p class="block-sub">Listeden 2 öğrenci seç; yalnızca onlar düelloya katılır.</p>
+          <label class="field">
+            <span>1. Öğrenci</span>
+            <select id="td-duo-a" size="5" aria-label="1. Öğrenci"></select>
+          </label>
+          <label class="field">
+            <span>2. Öğrenci</span>
+            <select id="td-duo-b" size="5" aria-label="2. Öğrenci"></select>
+          </label>
+          <label class="field">
+            <span>Başlık</span>
+            <input id="td-duo-title" maxlength="60" placeholder="Örn. Kale düellosu" />
+          </label>
+          <label class="field">
+            <span>Ders</span>
+            <select id="td-duo-subject" size="5" aria-label="Ders">
+              <option value="math">Matematik</option>
+              <option value="tr">Türkçe</option>
+              <option value="fen">Fen</option>
+              <option value="en">İngilizce</option>
+              <option value="mix" selected>Karışık</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Soru sayısı</span>
+            <select id="td-duo-waves" size="3" aria-label="Soru sayısı">
+              <option value="8">8</option>
+              <option value="10" selected>10</option>
+              <option value="12">12</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" id="btn-duo-start">İkili yarışma başlat</button>
+            <button type="button" class="btn btn-ghost" id="btn-duo-stop">Bitir</button>
+          </div>
+          <p class="block-sub" id="td-duo-status">Aktif ikili yarışma yok</p>
+          <ol class="score-list" id="td-duo-leaders"></ol>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-siralama" data-td-panel-body="siralama" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Haftalık sıralama (ödül)</h3>
+          <p class="block-sub" id="td-week-period">Takvim haftası · 1–3. sıra rozet alır</p>
+          <ol class="score-list" id="td-leaders"></ol>
+        </div>
+        <div class="card-block">
+          <h3 class="block-title">Aylık sıralama (ödül)</h3>
+          <p class="block-sub" id="td-month-period">Bu ay · 1–3. sıra rozet alır</p>
+          <ol class="score-list" id="td-month-leaders"></ol>
+        </div>
+        <div class="card-block">
+          <h3 class="block-title">Yarışma sıralaması</h3>
+          <ol class="score-list" id="td-race-leaders"></ol>
+        </div>
+        <div class="card-block">
+          <h3 class="block-title">Rozetler</h3>
+          <div class="q-list" id="td-badge-list"></div>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-ogrenciler" data-td-panel-body="ogrenciler" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Öğrenci listesi</h3>
+          <p class="block-sub" id="td-room-info">Önce derslik / şube seç; sisteme kayıtlı öğrenciler gelir.</p>
+          <label class="field">
+            <span>Derslik numarası (şube)</span>
+            <select id="td-st-section" size="6" aria-label="Derslik numarası">
+              <option value="">Şube seç</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Sisteme kayıtlı öğrenciler</span>
+            <select id="td-students-reg" size="8" aria-label="Kayıtlı öğrenciler" multiple>
+              <option value="">Önce şube seç</option>
+            </select>
+          </label>
+          <p class="block-sub" id="td-st-reg-meta"></p>
+          <button type="button" class="btn btn-gold" id="btn-st-sync">Seçilenleri sınıfa ekle</button>
+          <button type="button" class="btn btn-ghost" id="btn-st-sync-all">Listedekilerin tümünü sınıfa ekle</button>
+          <h3 class="list-title">Bu ders sınıfındaki öğrenciler</h3>
+          <div class="q-list" id="td-students"></div>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-manuel" data-td-panel-body="manuel" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Manuel soru ekle</h3>
+          <form class="teacher-form" id="teacher-form">
+            <label class="field">
+              <span>Ders</span>
+              <select id="t-subject" size="4" aria-label="Ders">
+                <option value="math">Matematik</option>
+                <option value="tr">Türkçe</option>
+                <option value="fen">Fen</option>
+                <option value="en">İngilizce</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Müfredat konusu (isteğe bağlı)</span>
+              <select id="t-topic" size="6" aria-label="Müfredat konusu">
+                <option value="">Konu seç / boş bırak</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Soru</span>
+              <textarea id="t-q" rows="2" maxlength="180" placeholder="Soruyu yaz"></textarea>
+            </label>
+            <div class="opt-grid">
+              <label class="field"><span>A</span><input id="t-a0" maxlength="80" /></label>
+              <label class="field"><span>B</span><input id="t-a1" maxlength="80" /></label>
+              <label class="field"><span>C</span><input id="t-a2" maxlength="80" /></label>
+              <label class="field"><span>D</span><input id="t-a3" maxlength="80" /></label>
+            </div>
+            <label class="field">
+              <span>Doğru şık</span>
+              <select id="t-ok" size="4" aria-label="Doğru şık">
+                <option value="0">A</option>
+                <option value="1">B</option>
+                <option value="2">C</option>
+                <option value="3">D</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-gold">Soruyu ekle</button>
+          </form>
+          <h3 class="list-title">Eklenen sorular</h3>
+          <label class="field">
+            <span>Soru listesi</span>
+            <select id="q-list-select" size="8" aria-label="Eklenen sorular">
+              <option value="">Henüz soru yok</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost" id="btn-q-delete">Seçili soruyu sil</button>
+          <div class="q-list" id="q-list" hidden></div>
+        </div>
+      </div>
+
+      <div class="td-panel" id="td-panel-ayarlar" data-td-panel-body="ayarlar" hidden>
+        <div class="card-block">
+          <h3 class="block-title">Ayarlar · soru üretimi</h3>
+          <p class="block-sub">Okul ve sınıf tanımları ana menüdeki <strong>Okul tanımı</strong> bölümündedir. Gemini anahtarı yalnızca bu cihazda saklanır.</p>
+          <label class="check-row">
+            <input type="checkbox" id="t-auto" checked />
+            <span>Oyun / banka için otomatik üretim açık</span>
+          </label>
+          <label class="field">
+            <span>Gemini API anahtarı (isteğe bağlı)</span>
+            <input id="t-api" type="password" autocomplete="off" placeholder="AIza…" />
+          </label>
+          <p class="teacher-hint">Anahtar: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></p>
+          <p class="teacher-status" id="t-settings-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-subject" class="screen">
+      <header class="topbar">
+        <button type="button" class="btn btn-icon" id="btn-subject-back" aria-label="Geri">‹</button>
         <h2>Konu seç</h2>
         <span class="topbar-space"></span>
       </header>
@@ -87,16 +678,27 @@
           <strong>Türkçe</strong>
           <small>Kelime, anlam, dil bilgisi</small>
         </button>
+        <button type="button" class="subject-card" data-subject="fen">
+          <span class="subject-icon">⚛</span>
+          <strong>Fen</strong>
+          <small>Doğa, vücut, gezegenler</small>
+        </button>
+        <button type="button" class="subject-card" data-subject="en">
+          <span class="subject-icon">En</span>
+          <strong>İngilizce</strong>
+          <small>Kelime ve günlük cümle</small>
+        </button>
         <button type="button" class="subject-card" data-subject="mix">
           <span class="subject-icon">★</span>
           <strong>Karışık</strong>
-          <small>Her iki konudan sorular</small>
+          <small>Tüm derslerden sorular</small>
         </button>
       </div>
     </section>
 
     <section id="screen-game" class="screen">
       <header class="game-hud">
+        <button type="button" class="btn btn-hud-exit" id="btn-game-exit">Çıkış</button>
         <div class="hud-left">
           <span class="hud-name" id="hud-name">Oyuncu</span>
           <span class="hud-wave" id="hud-wave">1 / 10</span>
@@ -107,7 +709,6 @@
         </div>
         <div class="hud-hearts" id="hud-hearts" aria-label="Kale canı"></div>
       </header>
-
       <div class="game-stage">
         <div class="castle-wrap" id="castle">
           <svg viewBox="0 0 320 220" class="castle-svg" aria-hidden="true">
@@ -120,31 +721,20 @@
             <rect x="157" y="8" width="5" height="22" fill="#f4c95d" />
             <rect x="162" y="8" width="16" height="10" fill="#e85d4c" />
             <g fill="#8b97a8">
-              <rect x="18" y="50" width="10" height="12" />
-              <rect x="36" y="50" width="10" height="12" />
-              <rect x="54" y="50" width="10" height="12" />
-              <rect x="240" y="50" width="10" height="12" />
-              <rect x="258" y="50" width="10" height="12" />
-              <rect x="276" y="50" width="10" height="12" />
-              <rect x="70" y="86" width="12" height="12" />
-              <rect x="94" y="86" width="12" height="12" />
-              <rect x="214" y="86" width="12" height="12" />
-              <rect x="238" y="86" width="12" height="12" />
+              <rect x="18" y="50" width="10" height="12" /><rect x="36" y="50" width="10" height="12" /><rect x="54" y="50" width="10" height="12" />
+              <rect x="240" y="50" width="10" height="12" /><rect x="258" y="50" width="10" height="12" /><rect x="276" y="50" width="10" height="12" />
+              <rect x="70" y="86" width="12" height="12" /><rect x="94" y="86" width="12" height="12" />
+              <rect x="214" y="86" width="12" height="12" /><rect x="238" y="86" width="12" height="12" />
             </g>
             <g class="windows" fill="#f4c95d">
-              <rect x="36" y="78" width="12" height="18" rx="1" />
-              <rect x="272" y="78" width="12" height="18" rx="1" />
-              <rect x="136" y="58" width="14" height="22" rx="1" />
-              <rect x="170" y="58" width="14" height="22" rx="1" />
-              <rect x="96" y="118" width="14" height="20" rx="1" />
-              <rect x="210" y="118" width="14" height="20" rx="1" />
+              <rect x="36" y="78" width="12" height="18" rx="1" /><rect x="272" y="78" width="12" height="18" rx="1" />
+              <rect x="136" y="58" width="14" height="22" rx="1" /><rect x="170" y="58" width="14" height="22" rx="1" />
+              <rect x="96" y="118" width="14" height="20" rx="1" /><rect x="210" y="118" width="14" height="20" rx="1" />
             </g>
             <rect x="144" y="148" width="32" height="55" fill="#2a3344" />
             <path d="M144 148 Q160 128 176 148" fill="#2a3344" />
             <g class="cracks" fill="none" stroke="#2a3344" stroke-width="2" opacity="0">
-              <path d="M90 130 l18 22 l-8 18" />
-              <path d="M230 120 l-14 28 l10 16" />
-              <path d="M155 80 l8 24" />
+              <path d="M90 130 l18 22 l-8 18" /><path d="M230 120 l-14 28 l10 16" /><path d="M155 80 l8 24" />
             </g>
           </svg>
           <div class="hit-flash" id="hit-flash"></div>
@@ -157,7 +747,6 @@
           <span id="timer-num">20</span>
         </div>
       </div>
-
       <div class="question-panel" id="question-panel">
         <p class="q-subject" id="q-subject">Matematik</p>
         <h3 class="q-text" id="q-text">Soru</h3>
@@ -176,47 +765,8 @@
           <li>Seri <strong id="stat-combo">0</strong></li>
         </ul>
         <button type="button" class="btn btn-gold btn-lg" id="btn-again">Tekrar oyna</button>
-        <button type="button" class="btn btn-ghost" data-go="home">Ana menü</button>
+        <button type="button" class="btn btn-ghost" id="btn-result-back">Panele dön</button>
       </div>
-    </section>
-
-    <section id="screen-teacher" class="screen">
-      <header class="topbar">
-        <button type="button" class="btn btn-icon" data-go="home" aria-label="Geri">‹</button>
-        <h2>Öğretmen</h2>
-        <span class="topbar-space"></span>
-      </header>
-      <form class="teacher-form" id="teacher-form">
-        <label class="field">
-          <span>Konu</span>
-          <select id="t-subject">
-            <option value="math">Matematik</option>
-            <option value="tr">Türkçe</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Soru</span>
-          <textarea id="t-q" rows="2" maxlength="180" placeholder="Soruyu yaz"></textarea>
-        </label>
-        <div class="opt-grid">
-          <label class="field"><span>A</span><input id="t-a0" maxlength="80" /></label>
-          <label class="field"><span>B</span><input id="t-a1" maxlength="80" /></label>
-          <label class="field"><span>C</span><input id="t-a2" maxlength="80" /></label>
-          <label class="field"><span>D</span><input id="t-a3" maxlength="80" /></label>
-        </div>
-        <label class="field">
-          <span>Doğru şık</span>
-          <select id="t-ok">
-            <option value="0">A</option>
-            <option value="1">B</option>
-            <option value="2">C</option>
-            <option value="3">D</option>
-          </select>
-        </label>
-        <button type="submit" class="btn btn-gold">Soruyu ekle</button>
-      </form>
-      <h3 class="list-title">Eklenen sorular</h3>
-      <div class="q-list" id="q-list"></div>
     </section>
 
     <section id="screen-scores" class="screen">
@@ -236,22 +786,156 @@
         <span class="topbar-space"></span>
       </header>
       <div class="help-body">
-        <p>Düşman kaleye soru gönderir. Doğru cevap kuleleri güçlendirir, yanlış cevap kale canından götürür.</p>
+        <p><strong>Hesap:</strong> Kullanıcı adı + şifre. Rol (öğrenci / öğretmen) kayıtta seçilir.</p>
+        <p><strong>Okul:</strong> Girişten sonra okul kodu seçilir veya öğretmen yeni okul oluşturur. Demo kod: <strong>OKDEMO1</strong>. Sınıf kodları okula bağlıdır.</p>
+        <p><strong>Öğretmen</strong> okul içinde sınıf açar (ders → kademe → sınıf → derslik). Dashboard’da ödev, yarışma, banka, sıralama ve Ayarlar (Gemini) vardır.</p>
+        <p><strong>Öğrenci</strong> aynı okul kodunu seçer, sonra takma ad + sınıf kodu ile panele girer.</p>
         <ul>
-          <li>Her tur 10 soru</li>
-          <li>4 canın var</li>
-          <li>Üst üste doğru = ekstra puan</li>
-          <li>Süre bitmeden cevapla</li>
+          <li>Ödev / yarışma / düelloda soru sırası ve şık sırası öğrenciye göre farklıdır (kopyayı zorlaştırır)</li>
+          <li>Haftalık ve aylık toplam skora göre sıralama (1–3 altın / gümüş / bronz renk + rozet)</li>
+          <li>İkili düello: öğretmen 2 öğrenci seçerek grup yarışması açar</li>
+          <li>Müfredattan konu seçip soru bankası üretme</li>
+          <li>Ödev ve yarışma bildirimleri</li>
         </ul>
-        <p>Android telefonda <strong>Chrome</strong> ile aç. Sağ üstteki menüden (⋮) <strong>Ana ekrana ekle</strong> veya <strong>Uygulamayı yükle</strong> de.</p>
-        <p>Bilgisayarda <strong>baslat.ps1</strong> çalışırken telefon aynı Wi-Fi’de olmalı. Açılan adresi yaz veya QR kodu okut.</p>
-        <p>Sohbet, reklam ve kişisel bilgi yok. Ad yalnızca bu cihazda skor için tutulur.</p>
+        <p>Veriler bu cihazda tutulur. Sohbet ve reklam yoktur.</p>
+        <p><a href="gizlilik.html">Gizlilik politikasını oku</a></p>
       </div>
     </section>
   </div>
 
   <div class="toast" id="toast" hidden></div>
+  <div class="dialog-overlay" id="confirm-dialog" hidden>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="confirm-msg">
+      <p id="confirm-msg">Çıkmak istiyor musun?</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-no">Hayır</button>
+        <button type="button" class="btn btn-gold" id="confirm-yes">Evet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-overlay" id="class-create-dialog" hidden>
+    <div class="dialog-card dialog-wide" role="dialog" aria-modal="true" aria-labelledby="class-create-title">
+      <div class="dialog-head">
+        <h2 id="class-create-title">Sınıf kodu oluştur</h2>
+        <button type="button" class="btn btn-icon" id="btn-class-create-close" aria-label="Kapat">×</button>
+      </div>
+      <form class="dialog-scroll home-form" id="teacher-create-form">
+        <p class="panel-note" id="class-create-note">Ders hesabınızdan alınır. Kademe, sınıf ve şube seçin.</p>
+        <label class="field">
+          <span>Kademe</span>
+          <select id="t-band" required>
+            <option value="">Kademe seç</option>
+            <option value="ilkokul">İlkokul</option>
+            <option value="ortaokul">Ortaokul</option>
+            <option value="lise">Lise</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sınıf</span>
+          <select id="t-grade" required>
+            <option value="">Sınıf seç</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Şube</span>
+          <select id="t-section" required>
+            <option value="">Şube seç</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-gold btn-lg">Sınıf kodu oluştur</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="dialog-overlay" id="school-dialog" hidden>
+    <div class="dialog-card dialog-wide" role="dialog" aria-modal="true" aria-labelledby="school-dialog-title">
+      <div class="dialog-head">
+        <h2 id="school-dialog-title">Okul tanımı</h2>
+        <button type="button" class="btn btn-icon" id="btn-school-close" aria-label="Kapat">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <p class="panel-note">Okul adı ve sınıf kodları (11-A, 11-B…) burada tanımlanır.</p>
+
+        <div class="card-block" id="school-current-box" hidden>
+          <h3 class="block-title">Seçili okul</h3>
+          <p class="block-sub" id="school-current-line"></p>
+          <label class="field">
+            <span>Okul adı</span>
+            <input id="td-school-name" type="text" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>İl</span>
+            <input id="td-school-city" type="text" maxlength="30" />
+          </label>
+          <p class="block-sub" id="td-school-code-line"></p>
+          <button type="button" class="btn btn-gold" id="btn-td-save-school">Kaydet</button>
+        </div>
+
+        <div class="card-block" id="school-sections-box" hidden>
+          <h3 class="block-title">Sınıf kodları</h3>
+          <p class="block-sub">Öğrenci kayıtta bunlardan seçer.</p>
+          <label class="field">
+            <span>Tanımlı sınıf kodları</span>
+            <select id="td-sections-defined" size="6" aria-label="Tanımlı sınıf kodları">
+              <option value="">Henüz yok</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost" id="btn-td-remove-section">Seçili kodu sil</button>
+          <label class="field">
+            <span>Yeni sınıf kodu ekle</span>
+            <select id="td-section-new">
+              <option value="">Şube seç</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost" id="btn-td-add-section">Sınıf ekle</button>
+        </div>
+
+        <form class="home-form" id="school-join-form">
+          <h3 class="block-title">Okula bağlan</h3>
+          <label class="field">
+            <span>Okul kodu</span>
+            <input id="school-join-code" type="text" maxlength="10" autocomplete="off" placeholder="Örn. OKDEMO1" required style="text-transform:uppercase" />
+          </label>
+          <button type="submit" class="btn btn-gold">Okulu seç</button>
+        </form>
+
+        <form class="home-form" id="school-create-form">
+          <h3 class="block-title">Yeni okul</h3>
+          <label class="field">
+            <span>Okul adı</span>
+            <input id="school-name" type="text" maxlength="60" placeholder="Örn. Atatürk Lisesi" required />
+          </label>
+          <label class="field">
+            <span>İl (isteğe bağlı)</span>
+            <input id="school-city" type="text" maxlength="30" placeholder="Örn. İzmir" />
+          </label>
+          <label class="field">
+            <span>Sınıf kodları</span>
+            <select id="school-sections" multiple size="8" aria-label="Sınıf kodları">
+            </select>
+          </label>
+          <p class="block-sub">Ctrl / Cmd ile birden fazla şube seçebilirsin.</p>
+          <button type="submit" class="btn btn-ghost">Okul oluştur</button>
+        </form>
+
+        <button type="button" class="btn btn-ghost" id="btn-school-demo">Demo Okul (OKDEMO1)</button>
+
+        <div class="card-block">
+          <h3 class="block-title">Bu cihazdaki okullar</h3>
+          <div class="q-list" id="school-list"></div>
+        </div>
+      </div>
+      <div class="dialog-actions dialog-actions-1">
+        <button type="button" class="btn btn-gold" id="btn-school-continue">Tamam</button>
+      </div>
+    </div>
+  </div>
   <script src="js/questions.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/school.js"></script>
+  <script src="js/generator.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

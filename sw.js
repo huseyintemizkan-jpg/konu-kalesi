@@ -1,10 +1,15 @@
-  const CACHE = "konu-kalesi-v2";
+const CACHE = "konu-kalesi-v9";
 const FILES = [
   "./",
   "./index.html",
+  "./gizlilik.html",
   "./css/style.css",
   "./js/app.js",
   "./js/questions.js",
+  "./js/generator.js",
+  "./js/school.js",
+  "./js/curriculum.js",
+  "./js/auth.js",
   "./manifest.json",
   "./icons/icon.svg",
   "./icons/icon-192.png",
